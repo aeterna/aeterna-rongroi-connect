@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 aeterna-rongroi-connect contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Vulnerability gate (AETERNA AGENTS.md §11.6: every fixable HIGH/CRITICAL must be fixed).
+# Settings live in one shared action (aeterna/.github actions/vuln-scan): severity HIGH,CRITICAL · ignore-unfixed ·
+# exit-code 1. A red run = a published fix is still missing from a lockfile: bump it, don't silence it.
+# Trivy fs over the whole repo on every PR, push and daily (package-lock.json).
+# No image is built or shipped from this repo, so there is no image job. No root-level paths filter (§11.1).
+# Same security posture as ci.yml: read-only token, no secrets, actions pinned to full SHAs.
+name: vuln
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 1 * * *"   # 08:23 Thai time: fixes published overnight show up before the working day
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vuln-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lockfiles:
+    name: vuln (lockfiles)
+    runs-on: ubuntu-24.04   # pinned: ubuntu-latest moves to 26.04 from 2026-10-19
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: aeterna/.github/actions/vuln-scan@0aa1add909f45746327b2f25b213f8cc6d8214e0
+        with:
+          scan-type: fs
+          target: .
