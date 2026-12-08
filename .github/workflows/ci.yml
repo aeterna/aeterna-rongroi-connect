@@ -108,6 +108,14 @@ jobs:
         run: node scripts/run-e2e.js dist/test --negative-control
       - name: The release folder stays running for 8 seconds
         run: node scripts/run-e2e.js --release-smoke dist/release
+      - name: Keep the test folder
+        # The live in-game test on a real PC drives this build (CONNECT_TEST_CODE); the release folder refuses it.
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: test-build
+          path: dist/test
+          retention-days: 3
+          if-no-files-found: error
       - name: Keep the report
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
