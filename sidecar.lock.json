@@ -1,10 +1,10 @@
 {
   "source": "release",
   "repository": "aeterna/aeterna-rongroi",
-  "tag": "v2026.11.13-0.15.0",
-  "version": "0.15.0",
-  "asset": "rongroi-scan-0.15.0-windows-x64.exe",
-  "sha256": "8a268639527fafd530166ce3c592526ef256ecd362c3a3e7ecb40896427b6d93",
-  "commit": "d8d17f0c3322e35e4d94dc9cc797f8b423f1669d",
+  "tag": "v2026.11.19-0.17.0",
+  "version": "0.17.0",
+  "asset": "rongroi-scan-0.17.0-windows-x64.exe",
+  "sha256": "8f5d7ec30588f5c89eb11a0f1a0fed16e6f41d8a8d3fad184955a5b5bb980fd7",
+  "commit": "307fdca469ad6a9d4df7adf1251848fd115076fd",
   "package": "rongroi-scan"
 }

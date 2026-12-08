@@ -608,11 +608,11 @@ test('sidecar.lock.json pins the released rongroi-scan asset', () => {
   assert.deepEqual(lock, {
     source: 'release',
     repository: 'aeterna/aeterna-rongroi',
-    tag: 'v2026.11.13-0.15.0',
-    version: '0.15.0',
-    asset: 'rongroi-scan-0.15.0-windows-x64.exe',
-    sha256: '8a268639527fafd530166ce3c592526ef256ecd362c3a3e7ecb40896427b6d93',
-    commit: 'd8d17f0c3322e35e4d94dc9cc797f8b423f1669d',
+    tag: 'v2026.11.19-0.17.0',
+    version: '0.17.0',
+    asset: 'rongroi-scan-0.17.0-windows-x64.exe',
+    sha256: '8f5d7ec30588f5c89eb11a0f1a0fed16e6f41d8a8d3fad184955a5b5bb980fd7',
+    commit: '307fdca469ad6a9d4df7adf1251848fd115076fd',
     package: 'rongroi-scan',
   });
   assert.equal(fs.existsSync(`${lockFile}.license`), true);
@@ -847,11 +847,11 @@ function releaseLockFixture(overrides = {}) {
   return {
     source: 'release',
     repository: 'aeterna/aeterna-rongroi',
-    tag: 'v2026.11.13-0.15.0',
-    version: '0.15.0',
-    asset: 'rongroi-scan-0.15.0-windows-x64.exe',
-    sha256: '8a268639527fafd530166ce3c592526ef256ecd362c3a3e7ecb40896427b6d93',
-    commit: 'd8d17f0c3322e35e4d94dc9cc797f8b423f1669d',
+    tag: 'v2026.11.19-0.17.0',
+    version: '0.17.0',
+    asset: 'rongroi-scan-0.17.0-windows-x64.exe',
+    sha256: '8f5d7ec30588f5c89eb11a0f1a0fed16e6f41d8a8d3fad184955a5b5bb980fd7',
+    commit: '307fdca469ad6a9d4df7adf1251848fd115076fd',
     package: 'rongroi-scan',
     ...overrides,
   };
@@ -949,7 +949,7 @@ test('stage() with a release lock verifies the vendor SHA-256 and writes version
 
     const goodLockFile = path.join(root, 'good', 'sidecar.lock.json');
     fs.mkdirSync(path.dirname(goodLockFile), { recursive: true });
-    const commit = 'd8d17f0c3322e35e4d94dc9cc797f8b423f1669d';
+    const commit = '307fdca469ad6a9d4df7adf1251848fd115076fd';
     fs.writeFileSync(
       goodLockFile,
       `${JSON.stringify(releaseLockFixture({ sha256: actualSha256, commit }), null, 2)}\n`,
@@ -965,7 +965,7 @@ test('stage() with a release lock verifies the vendor SHA-256 and writes version
       assert.deepEqual(record, {
         sha256: actualSha256,
         commit,
-        version: '0.15.0',
+        version: '0.17.0',
       });
     } finally {
       fs.rmSync(stageDir, { recursive: true, force: true });
