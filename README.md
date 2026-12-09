@@ -4,7 +4,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 -->
 # aeterna-rongroi-connect
 
-**Status: 0.2, early release.** Rongroi Connect is a Windows app that, with the player's consent,
+**Status: 0.3, early release.** Rongroi Connect is a Windows app that, with the player's consent,
 sends one [aeterna-rongroi](https://github.com/aeterna/aeterna-rongroi) report to the one FiveM server the
 player paired it with. The offline rongroi program stays unchanged and sends nothing.
 
