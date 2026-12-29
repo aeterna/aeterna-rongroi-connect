@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 aeterna-rongroi-connect contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Shared security scan. The gates and their settings live in aeterna/.github security-scan.yml.
+# No root-level paths filter, so the check always reports (AGENTS §11.1).
+name: security
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  security:
+    uses: aeterna/.github/.github/workflows/security-scan.yml@b72e6e297fc9e91fe8711d64a16d9c62e23213d8
+    with:
+      vuln: false   # own gate in vuln.yml
+      semgrep-configs: p/javascript p/rust
