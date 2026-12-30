@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   security:
-    uses: aeterna/.github/.github/workflows/security-scan.yml@b72e6e297fc9e91fe8711d64a16d9c62e23213d8
+    uses: aeterna/.github/.github/workflows/security-scan.yml@c0709313763331d6950451190304fb2d1e7389c0
     with:
       vuln: false   # own gate in vuln.yml
       semgrep-configs: p/javascript p/rust
